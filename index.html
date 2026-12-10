@@ -17,6 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="語塊節奏譜">
 <meta name="application-name" content="語塊節奏譜">
 <title>語塊節奏譜 ─ 100 個高頻日常英語 Chunks 刻意練習</title>
+<meta name="claude:search" content="英語語塊刻意練習互動學習單：100 個高頻日常英語語塊與 101 句中英鼓勵語，每句附重音節奏譜與 SoR專利注音積木。可用四段語速、美式／英式或 Kokoro AI 錄音朗讀，搭配刻意練習、情境對話、產出測驗與訓練日誌。版面是奶油白底、海軍藍頁首與莫蘭迪綠按鈕，陪練員是戴耳機的角色 Chunky 恰奇。也叫語塊卡、口說練習本、English chunks practice。">
 <style>
 :root{
   /* 宣告本頁自備深淺兩套配色，阻止瀏覽器的強制深色反轉 */
@@ -1291,7 +1292,7 @@ function toast(msg){
   var t = $("toast");
   t.textContent = msg; t.classList.add("on");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 2300);
+  toastTimer = setTimeout(function(){ t.classList.remove("on"); }, Math.max(2300, String(msg).length * 95));
 }
 function shuffle(a){
   var arr = a.slice();
@@ -1674,8 +1675,18 @@ function stopRec(){
     try{ recState.mr.stop(); }catch(e){}
   }
 }
+/* 在 claude.ai 頁面等不開放麥克風的環境，直接說明要去哪裡錄 */
+var REC_HOME = "https://lilinwang0928-cyber.github.io/Chunks/";
+function micBlocked(){
+  try{
+    var fp = document.permissionsPolicy || document.featurePolicy;
+    return !!(fp && fp.allowsFeature && !fp.allowsFeature("microphone"));
+  }catch(e){ return false; }
+}
+function micHelp(){ toast("這個頁面不開放麥克風。錄音對照請改用 GitHub 網站版：" + REC_HOME.replace("https://", "")); }
 function toggleRec(btn, audio, label){
   if(recState.mr && recState.mr.state === "recording"){ stopRec(); return; }
+  if(micBlocked()){ micHelp(); return; }
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined"){
     toast("這個瀏覽器不支援錄音。請改用 Chrome，並確認網址為 https。");
     return;
@@ -1703,7 +1714,8 @@ function toggleRec(btn, audio, label){
     btn.textContent = "■ 停止錄音";
     setTimeout(function(){ if(recState.mr === mr) stopRec(); }, 15000);
   }).catch(function(){
-    toast("需要麥克風權限才能錄音。請在網址列允許麥克風存取。");
+    if(window.top !== window.self) micHelp();
+    else toast("需要麥克風權限才能錄音。請在網址列允許麥克風存取。");
   });
 }
 
