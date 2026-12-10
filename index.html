@@ -1582,7 +1582,7 @@ function speakWords(text){
    audio/<key>.mp3：c＝語塊、x＝例句、p＝Chunky 鼓勵語、s＝情境對話。
    單字在 audio/words.mp3 一整條，KOWORDS 記每個字的起點與長度（秒）。
    找不到檔案（例如只下載單一 HTML）就改用瀏覽器語音。 */
-var KO = { map:{}, player:null, sprite:null, spriteP:null, timer:null, warned:false };
+var KO = { map:{}, player:null, wordsURL:null, wordsP:null, timer:null, warned:false };
 var KO_EMO = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu;
 function koNorm(s){
   return String(s || "").replace(/<[^>]+>/g, "").replace(/\*\*/g, "").replace(KO_EMO, "").replace(/\s+/g, " ").trim();
@@ -1593,7 +1593,6 @@ SCENES.forEach(function(sc, si){ sc.lines.forEach(function(l, li){ KO.map[koNorm
 function koStop(){
   clearTimeout(KO.timer);
   if(KO.player){ KO.player.onended = null; KO.player.onerror = null; try{ KO.player.pause(); }catch(e){} }
-  if(KO.sprite){ try{ KO.sprite.pause(); }catch(e){} }
 }
 /* 停掉所有聲音：瀏覽器語音、Kokoro、逐字串接 */
 function hush(){
@@ -1615,34 +1614,47 @@ function koPlay(key, rate, onend, onfail){
   var p = a.play();
   if(p && p.catch) p.catch(function(err){ if(err && err.name === "AbortError") return; if(a.onerror) a.onerror(); });
 }
-/* 單字錄音整條先下載成 blob 再播放：不支援分段讀取的主機也能準確跳到每個字 */
-function koSprite(){
-  if(KO.spriteP) return KO.spriteP;
-  var src = "audio/words.mp3";
-  var load = (/^https?:$/.test(location.protocol) && window.fetch)
-    ? fetch(src).then(function(r){ if(!r.ok) throw new Error(r.status); return r.blob(); })
-        .then(function(bl){ return URL.createObjectURL(bl); })
-    : Promise.resolve(src);
-  KO.spriteP = load.then(function(url){
-    return new Promise(function(res, rej){
-      var a = new Audio(); a.preload = "auto";
-      a.addEventListener("loadedmetadata", function(){ res(a); }, { once:true });
-      a.addEventListener("error", rej, { once:true });
-      a.src = url; a.load();
-    });
-  }).then(function(a){ KO.sprite = a; return a; }, function(e){ KO.spriteP = null; throw e; });
-  return KO.spriteP;
+/* 單字錄音：跟句子共用同一個播放器 KO.player。
+   iPhone／iPad 只讓「使用者點過、播過」的播放器自己往下播，另開的播放器會靜默卡住，
+   所以逐字與點單字都在這個播放器上跳到該字的位置播放。
+   整條 words.mp3 先在背景下載成 blob（可隨意跳位置，也不依賴主機支援分段讀取）；
+   還沒下載完就直接用檔案路徑。 */
+function koPrefetch(){
+  if(KO.wordsURL || KO.wordsP || !/^https?:$/.test(location.protocol) || !window.fetch) return;
+  KO.wordsP = fetch("audio/words.mp3").then(function(r){ if(!r.ok) throw new Error(r.status); return r.blob(); })
+    .then(function(bl){ KO.wordsURL = URL.createObjectURL(bl); })
+    .catch(function(){ KO.wordsP = null; });
 }
 function koWord(w, rate, onend, onfail){
   var seg = KOWORDS[String(w).toLowerCase()];
   if(!seg){ onfail(); return; }
-  koSprite().then(function(a){
-    a.pause(); a.defaultPlaybackRate = a.playbackRate = rate || 1; a.currentTime = seg[0];
-    return a.play().then(function(){
-      clearTimeout(KO.timer);
-      KO.timer = setTimeout(function(){ a.pause(); if(onend) onend(); }, seg[1] * 1000 / (rate || 1) + 90);
-    });
-  }).catch(function(){ koMiss(); onfail(); });
+  koStop();
+  var a = KO.player || (KO.player = new Audio());
+  var url = KO.wordsURL || "audio/words.mp3", done = false, guard = null;
+  function fail(){ if(done) return; done = true; clearTimeout(guard); a.onerror = null; koMiss(); onfail(); }
+  function startSeg(){
+    if(done) return;
+    try{ a.currentTime = seg[0]; }catch(e){}
+    clearTimeout(guard);
+    KO.timer = setTimeout(function(){ if(done) return; done = true; a.pause(); if(onend) onend(); },
+      seg[1] * 1000 / (rate || 1) + 140);
+  }
+  a.onended = null;
+  a.onerror = fail;
+  var fresh = a.src.indexOf(url) === -1 && a.src !== url;
+  if(fresh){ a.src = url; }
+  a.defaultPlaybackRate = a.playbackRate = rate || 1;
+  try{ a.preservesPitch = true; }catch(e){}
+  if(!fresh && a.readyState >= 1){
+    try{ a.currentTime = seg[0]; }catch(e){}
+  }else{
+    a.addEventListener("loadedmetadata", startSeg, { once:true });
+  }
+  /* 在點擊當下就呼叫 play()：檔案開頭有 0.35 秒靜音，載入完才跳到該字 */
+  var p = a.play();
+  if(p && p.catch) p.catch(function(err){ if(err && err.name === "AbortError") return; fail(); });
+  if(!fresh && a.readyState >= 1) startSeg();
+  guard = setTimeout(fail, 6000);
 }
 /* 依序播放多段錄音；有一段沒錄就回傳 false 交給瀏覽器語音 */
 function koSeq(list, rate){
@@ -2691,11 +2703,11 @@ $("voiceSel").addEventListener("change", function(){
   if(m === "ai"){
     KO.warned = false;
     toast("Kokoro AI 錄音：語塊與例句是女聲，Chunky 鼓勵語是男孩聲，情境對話 A、B 各一種聲音。");
-    koSprite().catch(function(){});
+    koPrefetch();
   }else toast(m === "gb" ? "切成英式口音（en-GB）" : "切成美式口音（en-US）");
   speak("The way I see it,", 1);
 });
-if(vset.mode === "ai") setTimeout(function(){ koSprite().catch(function(){}); }, 1500);
+if(vset.mode === "ai") setTimeout(koPrefetch, 1500);
 
 /* ============ 啟動 ============ */
 $("heroScore").innerHTML = scoreHTML(DATA[29]);   /* What are you up to these days? */
