@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="語塊節奏譜">
 <meta name="application-name" content="語塊節奏譜">
 <title>語塊節奏譜 ─ 100 個高頻日常英語 Chunks 刻意練習</title>
-<meta name="claude:search" content="英語語塊刻意練習互動學習單：100 個高頻日常英語語塊與 101 句中英鼓勵語，每句附重音節奏譜與 SoR專利注音積木。可用四段語速、美式／英式或 Kokoro AI 錄音朗讀，搭配刻意練習、情境對話、產出測驗與訓練日誌。版面是奶油白底、海軍藍頁首與莫蘭迪綠按鈕，陪練員是戴耳機的角色 Chunky 恰奇。也叫語塊卡、口說練習本、English chunks practice。">
+<meta name="claude:search" content="英語語塊刻意練習互動學習單：100 個高頻日常英語語塊與 101 句中英鼓勵語，每句附重音節奏譜與 SoR專利注音積木。可用四段語速、美式／英式或 Kokoro AI 錄音朗讀，搭配刻意練習、情境對話、100 題題庫每輪隨機 20 題的產出測驗，以及有月曆的每日打卡與訓練日誌。版面是奶油白底、海軍藍頁首與莫蘭迪綠按鈕，陪練員是戴耳機的角色 Chunky 恰奇。也叫語塊卡、口說練習本、English chunks practice。">
 <style>
 :root{
   /* 宣告本頁自備深淺兩套配色，阻止瀏覽器的強制深色反轉 */
@@ -645,6 +645,60 @@ body.cm-on #toast{bottom:230px}
   .theme-btn.vsel{padding:0 2px 0 9px}
   .theme-btn + .theme-btn{margin-left:5px}
 }
+
+/* ============ 2026-12 產出測驗題庫＋每日打卡 ============ */
+.q-type{display:inline-block;font-family:var(--body);font-size:12px;font-weight:700;color:var(--sage);background:var(--sage-soft);border-radius:20px;padding:2px 10px;margin-right:8px;letter-spacing:0}
+.q-prompt.en{font-family:var(--display);font-weight:500;font-size:clamp(18px,3.4vw,21px);line-height:1.6}
+.q-prompt .blank{display:inline-block;min-width:5.5em;border-bottom:2px solid var(--sage);color:transparent;margin:0 3px;line-height:1.2}
+.qtiles{margin-top:4px}
+.qbuild{min-height:58px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:12px;border:1.5px dashed var(--line-2);border-radius:var(--radius);background:var(--panel-2);margin-bottom:12px}
+.qbuild:empty::before{content:"依序點下面的字塊，排出完整的語塊";font-size:13px;color:var(--muted)}
+.qpool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:46px}
+.qtile{font-family:var(--display);font-size:17px;padding:8px 13px;border-radius:var(--radius);border:1px solid var(--line-2);background:var(--panel);color:var(--ink);cursor:pointer;min-height:44px;transition:transform .12s,background .15s}
+.qtile:hover{border-color:var(--sage)}
+.qtile:active{transform:scale(.96)}
+.qtile.used{visibility:hidden}
+.qbuild .qtile{background:var(--sage-soft);border-color:var(--sage);color:var(--ink)}
+.qbuild.right{border-color:var(--green);background:var(--green-soft)}
+.qbuild.wrong{border-color:var(--stress);background:var(--stress-soft)}
+.qtile-acts{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:14px;flex-wrap:wrap}
+.qtile-acts .btn[disabled]{opacity:.45;cursor:not-allowed}
+.ckin{border-top:3px solid var(--sage)}
+.ckin-top{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.ckin-top h3{margin:0 0 4px}
+.ckin-sub{margin:0;font-size:14px;color:var(--ink-2);line-height:1.6}
+.ckin-btn{min-height:46px;font-size:15px;padding:10px 20px}
+.ckin-btn.done{background:var(--panel-2);border-color:var(--line-2);color:var(--sage)}
+.ckin-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.ckin-nums div{background:var(--panel-2);border-radius:var(--radius);padding:10px 12px;text-align:center}
+.ckin-nums b{display:block;font-family:var(--display);font-size:28px;line-height:1.1;color:var(--sage)}
+.ckin-nums span{font-size:12px;color:var(--muted)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-head b{font-family:var(--display);font-size:17px;color:var(--ink)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal-dow{text-align:center;font-size:11.5px;color:var(--muted);padding:2px 0}
+.cal-d{aspect-ratio:1/1;border-radius:8px;background:var(--panel-2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;color:var(--ink-2);position:relative;line-height:1.1}
+.cal-d.blank{background:transparent}
+.cal-d.future{opacity:.4}
+.cal-d.act{background:var(--hover);box-shadow:inset 0 0 0 1.5px var(--sage-2)}
+.cal-d.ck{background:var(--sage);color:var(--on-sage,#fff);font-weight:700}
+.cal-d.ck::after{content:"✓";font-size:11px;line-height:1}
+.cal-d.today{outline:2px solid var(--stress);outline-offset:1px}
+.cal-legend{font-size:12px;color:var(--muted);margin:10px 0 0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.cal-legend .lg{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.lg.ck{background:var(--sage)}.lg.act{background:var(--hover);box-shadow:inset 0 0 0 1.5px var(--sage-2)}.lg.today{outline:2px solid var(--stress);outline-offset:-2px}
+.ckin-share{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:12.5px;color:var(--muted)}
+.ckin-text{width:100%;min-height:96px;margin-top:10px;font:14px/1.6 var(--body);padding:10px;border-radius:var(--radius);border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink)}
+@media (max-width:520px){
+  .ckin-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ckin-btn{width:100%}
+  .cal-d{font-size:12px;border-radius:6px}
+}
+.cfm{position:fixed;inset:0;z-index:120;background:rgba(20,22,35,.45);display:grid;place-items:center;padding:16px}
+.cfm[hidden]{display:none}
+.cfm-box{background:var(--panel);color:var(--ink);border-radius:var(--radius);border-top:3px solid var(--stress);box-shadow:0 18px 50px rgba(0,0,0,.3);padding:20px 20px 16px;max-width:380px;width:100%}
+.cfm-box p{margin:0 0 16px;font-size:15px;line-height:1.7}
+.cfm-acts{display:flex;gap:10px;justify-content:flex-end}
 </style>
 </head>
 <body>
@@ -662,6 +716,7 @@ body.cm-on #toast{bottom:230px}
           <span><b>6</b>階段操練</span>
           <span><b>101</b>句鼓勵</span>
           <span><b id="heroDone">0</b>已練成</span>
+          <span><b id="heroStreak">0</b>天連續打卡</span>
         </div>
       </div>
       <div class="hero-side">
@@ -910,12 +965,21 @@ body.cm-on #toast{bottom:230px}
 <!-- ===== 產出測驗 ===== -->
 <section class="view" id="v-quiz">
   <h2 class="sec">產出測驗</h2>
-  <p class="sec-note">看中文，選出母語者實際會用的那一組。干擾項刻意取自同一場域，逼你分辨語氣差異而非語意差異。</p>
+  <p class="sec-note">題庫 100 題，每輪隨機抽 20 題，沒做過的題目優先出。三種題型：<b>看中文選語塊</b>、<b>例句填空</b>、<b>語塊重組</b>（依序點字塊排出整句）。選擇題的干擾項刻意取自同一場域，逼你分辨語氣差異而非語意差異。</p>
   <div class="card" id="quizCard">
     <div class="q-head"><span id="qPos">尚未開始</span><span id="qScore">答對 <b>0</b></span></div>
     <p class="q-prompt" id="qPrompt">準備好了嗎？</p>
     <p class="q-hint" id="qHint">建議先在「刻意練習」跑過至少一輪再來測</p>
     <div class="opts" id="qOpts"></div>
+    <div class="qtiles" id="qTiles" hidden>
+      <div class="qbuild" id="qBuild" aria-live="polite"></div>
+      <div class="qpool" id="qPool"></div>
+      <div class="qtile-acts">
+        <button class="tiny-btn" id="qUndo">↶ 退一格</button>
+        <button class="tiny-btn" id="qClear">重排</button>
+        <button class="btn warm" id="qCheck" disabled>確認</button>
+      </div>
+    </div>
     <div class="q-feed" id="qFeed"></div>
     <div class="drill-ctrl" style="margin-top:20px">
       <button class="btn" id="qStart">開始測驗</button>
@@ -927,7 +991,8 @@ body.cm-on #toast{bottom:230px}
     <p id="qResultText"></p>
     <div id="qWrongList"></div>
     <div class="drill-ctrl" style="justify-content:flex-start;margin-top:14px">
-      <button class="btn" id="qAgain">再測一輪</button>
+      <button class="btn" id="qAgain">再抽 20 題</button>
+      <button class="btn warm" id="qRetry" style="display:none">重做錯題</button>
     </div>
   </div>
 </section>
@@ -936,11 +1001,41 @@ body.cm-on #toast{bottom:230px}
 <section class="view" id="v-log">
   <h2 class="sec">訓練日誌</h2>
   <p class="sec-note">紀錄存在這台裝置的瀏覽器裡，換裝置或清除瀏覽資料會歸零。</p>
+  <div class="card ckin" id="ckin">
+    <div class="ckin-top">
+      <div>
+        <h3>每日打卡</h3>
+        <p class="ckin-sub" id="ckinSub">今天還沒打卡。練完一輪再來按，讓 Chunky 幫你記下來。</p>
+      </div>
+      <button class="btn warm ckin-btn" id="ckinBtn">✓ 今日打卡</button>
+    </div>
+    <div class="ckin-nums">
+      <div><b id="ckStreak">0</b><span>連續天數</span></div>
+      <div><b id="ckTotal">0</b><span>累計打卡</span></div>
+      <div><b id="ckBest">0</b><span>最長連續</span></div>
+      <div><b id="ckToday">0</b><span>今日劃數</span></div>
+    </div>
+    <div class="cal">
+      <div class="cal-head">
+        <button class="tiny-btn" id="calPrev" aria-label="上個月">‹</button>
+        <b id="calTitle"></b>
+        <button class="tiny-btn" id="calNext" aria-label="下個月">›</button>
+      </div>
+      <div class="cal-grid" id="calGrid" role="grid" aria-label="打卡月曆"></div>
+      <p class="cal-legend"><i class="lg ck"></i>已打卡　<i class="lg act"></i>有練習但沒打卡　<i class="lg today"></i>今天</p>
+    </div>
+    <div class="ckin-share">
+      <button class="tiny-btn" id="ckinCopy">📋 複製今日打卡紀錄</button>
+      <span>可以貼到 LINE 傳給老師或同學</span>
+    </div>
+    <textarea class="ckin-text" id="ckinText" readonly hidden></textarea>
+  </div>
   <div class="bignum">
     <div><b id="sDone">0</b><span>已練成 / 100</span></div>
     <div><b id="sReps">0</b><span>累計劃數</span></div>
     <div><b id="sTouched">0</b><span>已開練組數</span></div>
     <div><b id="sQuiz">—</b><span>最佳測驗成績</span></div>
+    <div><b id="sBank">0</b><span>題庫已做 / 100</span></div>
   </div>
   <div class="card">
     <h3>各場域練成進度</h3>
@@ -955,6 +1050,13 @@ body.cm-on #toast{bottom:230px}
     <button class="tiny-btn" id="resetAll">清除所有紀錄</button>
   </div>
 </section>
+
+<div class="cfm" id="cfm" role="dialog" aria-modal="true" aria-labelledby="cfmMsg" hidden>
+  <div class="cfm-box">
+    <p id="cfmMsg"></p>
+    <div class="cfm-acts"><button class="btn" id="cfmNo">取消</button><button class="btn warm" id="cfmYes">確定</button></div>
+  </div>
+</div>
 
 <footer>
   <div class="couplet">溯源，塑局。<br>Retrace our ways; Reshape our days.</div>
@@ -1256,7 +1358,7 @@ var CAT_NOTE = [
 /* ============ 儲存 ============ */
 var KEY = "chunks100_v2";
 var OLDKEY = "chunks100_v1";
-var store = { reps:{}, quizBest:null };
+var store = { reps:{}, quizBest:null, days:{}, qSeen:{} };
 
 function load(){
   try{
@@ -1266,9 +1368,11 @@ function load(){
       if(o && typeof o === "object"){
         store.reps = (o.reps && typeof o.reps === "object") ? o.reps : {};
         store.quizBest = (typeof o.quizBest === "number") ? o.quizBest : null;
+        store.days = (o.days && typeof o.days === "object") ? o.days : {};
+        store.qSeen = (o.qSeen && typeof o.qSeen === "object") ? o.qSeen : {};
       }
     }
-  }catch(e){ store = { reps:{}, quizBest:null }; }
+  }catch(e){ store = { reps:{}, quizBest:null, days:{}, qSeen:{} }; }
 }
 function save(){
   try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
@@ -1276,12 +1380,23 @@ function save(){
 function repsOf(n){ return store.reps[n] || 0; }
 function addRep(n){
   store.reps[n] = repsOf(n) + 1;
+  var td = dayRec(true);
+  td.reps = (td.reps || 0) + 1;
   save(); refreshStats();
+  if(td.reps === 5 && !td.ck) toast("今天已經練了 5 劃，記得到「訓練日誌」打卡 ✓");
   if(typeof ckSay === "function"){
     if(repsOf(n) === 5) ckSay(3);            /* 成「正」→ 看見進步 */
     else ckMaybe(1, 30000);                  /* 練習中 → 快樂練習 */
     if(doneCount() === DATA.length) ckSay(4);/* 全部練成 → 相信自己 */
   }
+}
+/* 每日紀錄：用本地日期（不是 UTC）當鍵 */
+function pad2(n){ return ("0" + n).slice(-2); }
+function dayKey(d){ d = d || new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+function dayRec(create){
+  var k = dayKey();
+  if(!store.days[k] && create) store.days[k] = { ck:"", reps:0, quiz:null };
+  return store.days[k] || { ck:"", reps:0, quiz:null };
 }
 load();
 
@@ -2045,91 +2160,193 @@ function plain(s){ return s.replace(/\*\*/g, ""); }
   });
 })();
 
-/* ============ 產出測驗 ============ */
-var quiz = { qs:[], i:0, score:0, wrong:[], live:false };
+/* ============ 產出測驗 ============
+   題庫 100 題，一組語塊一題，三種題型輪流：看中文選語塊、例句填空、語塊重組。
+   每輪抽 20 題，沒做過的先出；答錯的可以「重做錯題」。 */
+var QTYPE = { zh:"看中文選語塊", cloze:"例句填空", order:"語塊重組" };
+/* 例句裡的寫法和語塊本身不同的四組，填空處另外指定 */
+var CLOZE_OVR = { 8:"on the fence about", 65:"slipped my mind", 74:"appreciate your help", 85:"on the tip of my tongue" };
+function qCore(en){ return en.replace(/\.\.\.|…/g, "").replace(/[\s,.!?]+$/, "").trim(); }
+function qPlain(t){ return String(t).replace(/<[^>]+>/g, ""); }
+var QB = DATA.map(function(d, i){
+  var core = qCore(d.en), blank = CLOZE_OVR[d.n] || core;
+  var words = core.split(/\s+/);
+  /* 重組題：句首大寫會洩漏第一個字，改小寫（I、I'm 這類保留） */
+  if(!/^I($|')/.test(words[0])) words[0] = words[0].charAt(0).toLowerCase() + words[0].slice(1);
+  var canCloze = qPlain(d.ex).toLowerCase().indexOf(blank.toLowerCase()) >= 0;
+  var t = ["zh", "cloze", "order"][i % 3];
+  if(t === "order" && words.length < 4) t = canCloze ? "cloze" : "zh";
+  if(t === "cloze" && !canCloze) t = "zh";
+  return { q:i + 1, n:d.n, t:t, d:d, blank:blank, words:words };
+});
+var quiz = { qs:[], i:0, score:0, wrong:[], live:false, built:[], answered:false };
 
-function buildQuiz(){
-  quiz.qs = shuffle(DATA).slice(0, 20).map(function(d){
-    var sameCat = DATA.filter(function(x){ return x.c === d.c && x.n !== d.n; });
-    var others = DATA.filter(function(x){ return x.c !== d.c; });
-    var opts = shuffle(sameCat).slice(0, 2).concat(shuffle(others).slice(0, 1));
-    return { d:d, opts: shuffle(opts.concat([d])) };
-  });
+function qOptions(q){
+  var d = q.d;
+  var sameCat = DATA.filter(function(x){ return x.c === d.c && x.n !== d.n; });
+  var others = DATA.filter(function(x){ return x.c !== d.c; });
+  return shuffle(shuffle(sameCat).slice(0, 2).concat(shuffle(others).slice(0, 1)).concat([d]));
+}
+function buildQuiz(pool){
+  if(!pool){
+    var unseen = shuffle(QB.filter(function(q){ return !(q.q in store.qSeen); }));
+    var seen = shuffle(QB.filter(function(q){ return q.q in store.qSeen; }));
+    pool = unseen.concat(seen).slice(0, 20);
+  }
+  quiz.qs = pool.map(function(q){ return { q:q, opts: q.t === "order" ? null : qOptions(q) }; });
   quiz.i = 0; quiz.score = 0; quiz.wrong = []; quiz.live = true;
 }
+/* 填空：找出例句中的語塊位置，換成底線；選項的大小寫跟著位置調整 */
+function qCloze(q){
+  var ex = qPlain(q.d.ex), at = ex.toLowerCase().indexOf(q.blank.toLowerCase());
+  return { before: ex.slice(0, at), after: ex.slice(at + q.blank.length), atStart: at === 0 };
+}
+function qOptText(q, d, atStart){
+  var t = q.t === "cloze" ? (CLOZE_OVR[d.n] || qCore(d.en)) : d.en;
+  if(q.t !== "cloze") return t;
+  if(atStart) return t.charAt(0).toUpperCase() + t.slice(1);
+  return /^I(\s|')/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
+}
+function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]; }); }
 function showQ(){
-  var q = quiz.qs[quiz.i];
-  $("qPos").innerHTML = "第 <b>" + (quiz.i + 1) + "</b> / " + quiz.qs.length + " 題";
+  var item = quiz.qs[quiz.i], q = item.q, d = q.d;
+  quiz.answered = false; quiz.built = [];
+  $("qPos").innerHTML = "第 <b>" + (quiz.i + 1) + "</b> / " + quiz.qs.length + " 題　·　題庫 #" + pad3(q.q);
   $("qScore").innerHTML = "答對 <b>" + quiz.score + "</b>";
-  $("qPrompt").textContent = q.d.zh;
-  $("qHint").textContent = CATS[q.d.c] + "　先在心裡說出英文，再看選項";
   $("qFeed").classList.remove("on");
   $("qNext").style.display = "none";
-  $("qOpts").innerHTML = q.opts.map(function(o){
-    return '<button class="opt" data-n="' + o.n + '">' + o.en + "</button>";
-  }).join("");
+  var pr = $("qPrompt");
+  pr.classList.toggle("en", q.t === "cloze");
+  if(q.t === "cloze"){
+    var c = qCloze(q);
+    pr.innerHTML = esc(c.before) + '<span class="blank" aria-label="空格">____</span>' + esc(c.after);
+    $("qHint").innerHTML = '<span class="q-type">' + QTYPE.cloze + "</span>" + esc(d.exz);
+  }else{
+    pr.textContent = d.zh;
+    $("qHint").innerHTML = '<span class="q-type">' + QTYPE[q.t] + "</span>" + CATS[d.c] +
+      (q.t === "order" ? "　依序點字塊，排出完整語塊" : "　先在心裡說出英文，再看選項");
+  }
+  if(q.t === "order"){
+    $("qOpts").innerHTML = "";
+    $("qTiles").hidden = false;
+    var order = q.words.map(function(w, i){ return i; });
+    do{ order = shuffle(order); }while(order.length > 1 && order.every(function(v, i){ return v === i; }));
+    $("qPool").innerHTML = order.map(function(i){
+      return '<button class="qtile" data-i="' + i + '">' + esc(q.words[i]) + "</button>";
+    }).join("");
+    $("qBuild").innerHTML = ""; $("qBuild").className = "qbuild";
+    $("qCheck").disabled = true;
+  }else{
+    $("qTiles").hidden = true;
+    var atStart = q.t === "cloze" && qCloze(q).atStart;
+    $("qOpts").innerHTML = item.opts.map(function(o){
+      return '<button class="opt" data-n="' + o.n + '">' + esc(qOptText(q, o, atStart)) + "</button>";
+    }).join("");
+  }
 }
-$("qOpts").addEventListener("click", function(e){
-  var b = e.target.closest(".opt"); if(!b || !quiz.live) return;
-  if(b.disabled) return;
-  var q = quiz.qs[quiz.i];
-  var chosen = parseInt(b.getAttribute("data-n"), 10);
-  var ok = chosen === q.d.n;
-  Array.prototype.forEach.call($("qOpts").children, function(x){
-    x.disabled = true;
-    var xn = parseInt(x.getAttribute("data-n"), 10);
-    if(xn === q.d.n) x.classList.add("right");
-    else if(xn === chosen) x.classList.add("wrong");
-  });
-  if(ok) quiz.score++; else quiz.wrong.push(q.d.n);
+function qAnswer(ok){
+  var item = quiz.qs[quiz.i], q = item.q, d = q.d;
+  quiz.answered = true;
+  if(ok) quiz.score++; else quiz.wrong.push(q);
+  store.qSeen[q.q] = ok ? 1 : 0; save();
   ckMaybe(ok ? 3 : 2, ok ? 40000 : 18000);   /* 答對 → 看見進步；答錯 → 擁抱錯誤 */
   $("qScore").innerHTML = "答對 <b>" + quiz.score + "</b>";
   $("qFeed").innerHTML =
-    '<span class="fm">' + (ok ? "✓ " : "✗ 正解：" + q.d.en + "　") + q.d.tip + "</span>" +
-    '<div class="score sm">' + scoreHTML(q.d) + "</div>" +
-    '<div class="bkrow" style="margin-top:8px">' + bkRowHTML(q.d.n, "d") + "</div>" +
-    '<div style="margin-top:9px">' + q.d.ex + '<span style="color:var(--muted)">　' + q.d.exz + "</span></div>" +
+    '<span class="fm">' + (ok ? "✓ " : "✗ 正解：" + esc(d.en) + "　") + d.tip + "</span>" +
+    '<div class="score sm">' + scoreHTML(d) + "</div>" +
+    '<div class="bkrow" style="margin-top:8px">' + bkRowHTML(d.n, "d") + "</div>" +
+    '<div style="margin-top:9px">' + d.ex + '<span style="color:var(--muted)">　' + d.exz + "</span></div>" +
     '<div class="feed-acts">' +
       '<button class="act" data-qplay="chunk">🔊 語塊</button>' +
       '<button class="act" data-qplay="ex">🔊 例句</button>' +
       '<button class="act" data-qplay="chain">▶ 連播</button>' +
     "</div>";
   $("qFeed").classList.add("on");
-  speak(q.d.en, 0.9);
+  speak(d.en, 0.95);
   $("qNext").style.display = "inline-block";
   $("qNext").textContent = (quiz.i === quiz.qs.length - 1) ? "看結果 →" : "下一題 →";
+}
+$("qOpts").addEventListener("click", function(e){
+  var b = e.target.closest(".opt"); if(!b || !quiz.live || b.disabled) return;
+  var q = quiz.qs[quiz.i].q;
+  var chosen = parseInt(b.getAttribute("data-n"), 10);
+  Array.prototype.forEach.call($("qOpts").children, function(x){
+    x.disabled = true;
+    var xn = parseInt(x.getAttribute("data-n"), 10);
+    if(xn === q.n) x.classList.add("right");
+    else if(xn === chosen) x.classList.add("wrong");
+  });
+  if(q.t === "cloze"){
+    var bl = $("qPrompt").querySelector(".blank");
+    if(bl){ bl.textContent = qOptText(q, q.d, qCloze(q).atStart); bl.style.color = "var(--green)"; }
+  }
+  qAnswer(chosen === q.n);
+});
+/* 語塊重組 */
+function qSyncTiles(){
+  var q = quiz.qs[quiz.i].q;
+  $("qBuild").innerHTML = quiz.built.map(function(i){ return '<button class="qtile" data-b="' + i + '">' + esc(q.words[i]) + "</button>"; }).join("");
+  Array.prototype.forEach.call($("qPool").children, function(t){
+    t.classList.toggle("used", quiz.built.indexOf(+t.getAttribute("data-i")) >= 0);
+  });
+  $("qCheck").disabled = quiz.built.length !== q.words.length || quiz.answered;
+}
+$("qPool").addEventListener("click", function(e){
+  var t = e.target.closest(".qtile"); if(!t || quiz.answered) return;
+  var i = +t.getAttribute("data-i");
+  if(quiz.built.indexOf(i) < 0){ quiz.built.push(i); qSyncTiles(); speak(quiz.qs[quiz.i].q.words[i], 1); }
+});
+$("qBuild").addEventListener("click", function(e){
+  var t = e.target.closest(".qtile"); if(!t || quiz.answered) return;
+  var i = +t.getAttribute("data-b");
+  quiz.built = quiz.built.filter(function(x){ return x !== i; }); qSyncTiles();
+});
+$("qUndo").addEventListener("click", function(){ if(quiz.answered) return; quiz.built.pop(); qSyncTiles(); });
+$("qClear").addEventListener("click", function(){ if(quiz.answered) return; quiz.built = []; qSyncTiles(); });
+$("qCheck").addEventListener("click", function(){
+  if(quiz.answered) return;
+  var q = quiz.qs[quiz.i].q;
+  var said = quiz.built.map(function(i){ return q.words[i]; }).join(" ");
+  var ok = said === q.words.join(" ");
+  $("qBuild").classList.add(ok ? "right" : "wrong");
+  $("qCheck").disabled = true;
+  qAnswer(ok);
 });
 $("qFeed").addEventListener("click", function(e){
   var b = e.target.closest("[data-qplay]"); if(!b) return;
-  var q = quiz.qs[quiz.i]; if(!q) return;
-  var mode = b.getAttribute("data-qplay");
-  if(mode === "chunk") speak(q.d.en, 0.9);
-  else if(mode === "ex") speak(q.d.ex, 0.92);
-  else speakSeq([q.d.en, q.d.ex], 0.9);
+  var item = quiz.qs[quiz.i]; if(!item) return;
+  var d = item.q.d, mode = b.getAttribute("data-qplay");
+  if(mode === "chunk") speak(d.en, 0.95);
+  else if(mode === "ex") speak(d.ex, 0.95);
+  else speakSeq([d.en, d.ex], 0.95);
 });
-$("qStart").addEventListener("click", function(){
-  buildQuiz();
+function startQuiz(pool){
+  buildQuiz(pool);
   $("qResult").style.display = "none";
   $("qStart").style.display = "none";
   showQ();
-});
+}
+$("qStart").addEventListener("click", function(){ startQuiz(); });
 $("qNext").addEventListener("click", function(){
   quiz.i++;
   if(quiz.i >= quiz.qs.length){ endQuiz(); return; }
   showQ();
 });
-$("qAgain").addEventListener("click", function(){
-  buildQuiz();
-  $("qResult").style.display = "none";
-  $("qStart").style.display = "none";
-  showQ();
-  window.scrollTo({ top:0, behavior:"smooth" });
+$("qAgain").addEventListener("click", function(){ startQuiz(); window.scrollTo({ top: document.querySelector(".wrap").getBoundingClientRect().top + window.pageYOffset, behavior:"smooth" }); });
+$("qRetry").addEventListener("click", function(){
+  if(!quiz.lastWrong || !quiz.lastWrong.length) return;
+  startQuiz(shuffle(quiz.lastWrong));
+  window.scrollTo({ top: document.querySelector(".wrap").getBoundingClientRect().top + window.pageYOffset, behavior:"smooth" });
 });
 function endQuiz(){
   quiz.live = false;
-  if(store.quizBest === null || quiz.score > store.quizBest){ store.quizBest = quiz.score; save(); }
-  $("qOpts").innerHTML = "";
+  var full = quiz.qs.length === 20;
+  if(full && (store.quizBest === null || quiz.score > store.quizBest)) store.quizBest = quiz.score;
+  if(full){ var td = dayRec(true); if(td.quiz === null || quiz.score > td.quiz) td.quiz = quiz.score; }
+  save();
+  $("qOpts").innerHTML = ""; $("qTiles").hidden = true;
   $("qFeed").classList.remove("on");
+  $("qPrompt").classList.remove("en");
   $("qPrompt").textContent = "本輪結束";
   $("qHint").textContent = "";
   $("qPos").textContent = "已完成 " + quiz.qs.length + " 題";
@@ -2140,23 +2357,108 @@ function endQuiz(){
   var verdict = pct >= 90 ? "已經進入自動化階段，接下來練速度與情境反射。"
              : pct >= 70 ? "認得出來但還不夠自動，回「刻意練習」補 Stage 05 盲測。"
              : "目前仍在辨識階段，請先把場域拆開，一天一組十個慢慢跑完六階段。";
-  $("qResultText").textContent = "答對 " + quiz.score + " / " + quiz.qs.length + "（" + pct + "%）。" + verdict;
+  var seenN = Object.keys(store.qSeen).length;
+  $("qResultText").textContent = "答對 " + quiz.score + " / " + quiz.qs.length + "（" + pct + "%）。" + verdict +
+    "　題庫已做過 " + seenN + " / 100 題。";
   ckSay(pct >= 90 ? 4 : pct >= 70 ? 3 : 2, { hold: 15000 });
+  quiz.lastWrong = quiz.wrong.slice();
+  $("qRetry").style.display = quiz.wrong.length ? "inline-block" : "none";
   $("qWrongList").innerHTML = quiz.wrong.length
-    ? '<p style="font-size:13.5px;color:var(--muted);margin:16px 0 8px">答錯的組別：</p>' +
-      quiz.wrong.map(function(n){
-        var d = DATA[n - 1];
-        return '<div class="todo-item"><span class="tn">' + pad3(n) + "</span><span>" + d.en +
-          '　<span style="color:var(--muted)">' + d.zh + "</span></span></div>";
+    ? '<p style="font-size:13.5px;color:var(--muted);margin:16px 0 8px">答錯的題目：</p>' +
+      quiz.wrong.map(function(q){
+        return '<div class="todo-item"><span class="tn">#' + pad3(q.q) + "</span><span>" + esc(q.d.en) +
+          '　<span style="color:var(--muted)">' + esc(q.d.zh) + "・" + QTYPE[q.t] + "</span></span></div>";
       }).join("")
     : '<p style="font-size:14px;color:var(--green);margin-top:14px">全數答對。</p>';
   $("qResult").style.display = "block";
   refreshStats();
 }
 
+/* ============ 每日打卡 ============ */
+var calMonth = new Date(); calMonth.setDate(1);
+function ckDays(){ return Object.keys(store.days).filter(function(k){ return store.days[k] && store.days[k].ck; }).sort(); }
+function dayOffset(k, n){ var p = k.split("-"); return dayKey(new Date(+p[0], +p[1] - 1, +p[2] + n)); }
+function streakNow(){
+  var k = dayKey(), n = 0;
+  if(!(store.days[k] && store.days[k].ck)) k = dayOffset(k, -1);   /* 今天還沒打卡，連續紀錄算到昨天 */
+  while(store.days[k] && store.days[k].ck){ n++; k = dayOffset(k, -1); }
+  return n;
+}
+function streakBest(){
+  var best = 0, run = 0, prev = null;
+  ckDays().forEach(function(k){
+    run = (prev && dayOffset(prev, 1) === k) ? run + 1 : 1;
+    if(run > best) best = run; prev = k;
+  });
+  return best;
+}
+function renderCheckin(){
+  var td = dayRec(false), st = streakNow();
+  $("heroStreak").textContent = st;
+  $("ckStreak").textContent = st;
+  $("ckTotal").textContent = ckDays().length;
+  $("ckBest").textContent = streakBest();
+  $("ckToday").textContent = td.reps || 0;
+  var b = $("ckinBtn");
+  if(td.ck){
+    b.textContent = "✓ 今天已打卡"; b.classList.add("done");
+    $("ckinSub").textContent = "今天 " + td.ck + " 打卡完成，已連續 " + st + " 天。" + (td.quiz !== null && td.quiz !== undefined ? "今日測驗最佳 " + td.quiz + " / 20。" : "");
+  }else{
+    b.textContent = "✓ 今日打卡"; b.classList.remove("done");
+    $("ckinSub").textContent = (td.reps ? "今天已練 " + td.reps + " 劃。" : "今天還沒開練。") +
+      (st ? "目前連續 " + st + " 天，今天打卡就能接下去。" : "練完一輪再來按，讓 Chunky 幫你記下來。");
+  }
+  /* 月曆 */
+  var y = calMonth.getFullYear(), m = calMonth.getMonth();
+  $("calTitle").textContent = y + " 年 " + (m + 1) + " 月";
+  var first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate(), today = dayKey();
+  var html = ["日","一","二","三","四","五","六"].map(function(w){ return '<div class="cal-dow">' + w + "</div>"; }).join("");
+  for(var i = 0; i < first; i++) html += '<div class="cal-d blank"></div>';
+  for(var dd = 1; dd <= days; dd++){
+    var k = y + "-" + pad2(m + 1) + "-" + pad2(dd), r = store.days[k];
+    var cls = "cal-d" + (r && r.ck ? " ck" : (r && (r.reps || r.quiz !== null && r.quiz !== undefined) ? " act" : "")) +
+              (k === today ? " today" : "") + (k > today ? " future" : "");
+    var tip = k + (r && r.ck ? "　已打卡 " + r.ck : "") + (r && r.reps ? "　" + r.reps + " 劃" : "") + (r && r.quiz !== null && r.quiz !== undefined ? "　測驗 " + r.quiz + "/20" : "");
+    html += '<div class="' + cls + '" title="' + tip + '" aria-label="' + tip + '">' + dd + "</div>";
+  }
+  $("calGrid").innerHTML = html;
+  var now = new Date();
+  $("calNext").disabled = y > now.getFullYear() || (y === now.getFullYear() && m >= now.getMonth());
+}
+$("ckinBtn").addEventListener("click", function(){
+  var td = dayRec(true);
+  if(td.ck){ toast("今天已經打過卡了（" + td.ck + "）"); return; }
+  var now = new Date();
+  td.ck = pad2(now.getHours()) + ":" + pad2(now.getMinutes());
+  save();
+  calMonth = new Date(); calMonth.setDate(1);
+  renderCheckin();
+  var st = streakNow();
+  toast("打卡成功！已連續 " + st + " 天 🎉");
+  ckSay([3, 7, 14, 21, 30, 50, 100].indexOf(st) >= 0 ? 4 : 3, { hold: 12000 });
+});
+$("calPrev").addEventListener("click", function(){ calMonth.setMonth(calMonth.getMonth() - 1); renderCheckin(); });
+$("calNext").addEventListener("click", function(){ calMonth.setMonth(calMonth.getMonth() + 1); renderCheckin(); });
+$("ckinCopy").addEventListener("click", function(){
+  var td = dayRec(false), now = new Date();
+  var text = "語塊節奏譜｜" + now.getFullYear() + "/" + pad2(now.getMonth() + 1) + "/" + pad2(now.getDate()) +
+    (td.ck ? " 打卡 ✓（" + td.ck + "）" : " 尚未打卡") + "\n" +
+    "連續 " + streakNow() + " 天・累計 " + ckDays().length + " 天\n" +
+    "今日劃數 " + (td.reps || 0) + (td.quiz !== null && td.quiz !== undefined ? "・今日測驗 " + td.quiz + "/20" : "") + "\n" +
+    "已練成 " + doneCount() + " / 100・題庫已做 " + Object.keys(store.qSeen).length + " / 100";
+  var ta = $("ckinText");
+  function manual(){ ta.hidden = false; ta.value = text; ta.focus(); ta.select(); toast("請直接複製下面的文字"); }
+  try{
+    navigator.clipboard.writeText(text).then(function(){ ta.hidden = false; ta.value = text; toast("已複製今日打卡紀錄"); }, manual);
+  }catch(e){ manual(); }
+});
+
 /* ============ 訓練日誌 ============ */
 function doneCount(){ return DATA.filter(function(d){ return repsOf(d.n) >= 5; }).length; }
-function refreshStats(){ $("heroDone").textContent = doneCount(); }
+function refreshStats(){
+  $("heroDone").textContent = doneCount();
+  if(typeof renderCheckin === "function" && $("calGrid")) renderCheckin();
+}
 
 function renderLog(){
   var total = 0, touched = 0;
@@ -2169,6 +2471,8 @@ function renderLog(){
   $("sReps").textContent = total;
   $("sTouched").textContent = touched;
   $("sQuiz").textContent = (store.quizBest === null) ? "—" : store.quizBest + " / 20";
+  $("sBank").textContent = Object.keys(store.qSeen).length;
+  renderCheckin();
 
   $("catBars").innerHTML = CATS.map(function(c, i){
     var inCat = DATA.filter(function(d){ return d.c === i; });
@@ -2188,14 +2492,25 @@ function renderLog(){
     : '<p style="font-size:14px;color:var(--green)">100 組全部練成。接下來請把工具收起來，去跟真人說話。</p>';
   refreshStats();
 }
-$("resetAll").addEventListener("click", function(){
-  if(!window.confirm("確定清除所有劃記與測驗紀錄？這個動作無法復原。")) return;
-  store = { reps:{}, quizBest:null };
+/* 頁內確認框：claude.ai 頁面不允許 window.confirm */
+function askConfirm(msg, onYes){
+  var box = $("cfm"); $("cfmMsg").textContent = msg; box.hidden = false;
+  var prev = document.activeElement;
+  function close(){ box.hidden = true; $("cfmYes").onclick = $("cfmNo").onclick = null; document.removeEventListener("keydown", key); if(prev && prev.focus) prev.focus(); }
+  function key(e){ if(e.key === "Escape") close(); }
+  $("cfmYes").onclick = function(){ close(); onYes(); };
+  $("cfmNo").onclick = close;
+  document.addEventListener("keydown", key);
+  $("cfmNo").focus();
+}
+$("resetAll").addEventListener("click", function(){ askConfirm("確定清除所有劃記、測驗與打卡紀錄？這個動作無法復原。", resetAllNow); });
+function resetAllNow(){
+  store = { reps:{}, quizBest:null, days:{}, qSeen:{} };
   try{ localStorage.removeItem(OLDKEY); }catch(e){}
   save();
   renderLib(); renderLog(); refreshStats();
   toast("紀錄已清除。");
-});
+}
 
 /* ============ Chunky 恰奇 陪練員 ============ */
 /* 五篇對應五種練習情境：0 開始 1 練習中 2 遇挫 3 進步 4 達成 */
@@ -2409,12 +2724,18 @@ function drawCkLib(){
 /* 加到主畫面後是全螢幕、沒有網址列，學生沒辦法自己重新載入；
    加上時間戳記讓瀏覽器跳過快取，確定拿到最新版。劃記存在 localStorage，不受影響。 */
 $("reloadBtn").addEventListener("click", function(){
-  if(quiz && quiz.live && !window.confirm("測驗進行中，重新整理會中斷這一輪。確定嗎？")) return;
-  stopRec();
-  this.classList.add("spin");
-  this.textContent = "↻ 載入中…";
-  var u = location.href.split("#")[0].replace(/([?&])v=\d+&?/, "$1").replace(/[?&]$/, "");
-  location.replace(u + (u.indexOf("?") > -1 ? "&" : "?") + "v=" + Date.now());
+  var btn = this;
+  function go(){
+    stopRec();
+    btn.classList.add("spin");
+    btn.textContent = "↻ 載入中…";
+    /* claude.ai 頁面只認 #，網址不能加查詢字串，就直接重新載入 */
+    if(window.top !== window.self){ location.reload(); return; }
+    var u = location.href.split("#")[0].replace(/([?&])v=\d+&?/, "$1").replace(/[?&]$/, "");
+    location.replace(u + (u.indexOf("?") > -1 ? "&" : "?") + "v=" + Date.now());
+  }
+  if(quiz && quiz.live) askConfirm("測驗進行中，重新整理會中斷這一輪。確定嗎？", go);
+  else go();
 });
 
 /* ============ 主題切換 ============ */
