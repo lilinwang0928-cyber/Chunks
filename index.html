@@ -572,31 +572,18 @@ body.cm-on #toast{bottom:230px}
 [data-bk]{cursor:pointer;transition:transform .12s}
 [data-bk]:hover{transform:translateY(-1px)}
 [data-bk].say{transform:scale(.9);filter:brightness(1.06)}
-.cell[data-bk]{cursor:pointer}
-.cell[data-bk]:hover{border-color:var(--sage)}
-.cell[data-bk] .ce::before{content:"🔊 ";font-size:.85em}
-.cell[data-bk].noword .ce::before{content:""}
 .bkmiss{width:var(--bs,32px);height:var(--bs,32px);border:1.5px dashed var(--warn);border-radius:22%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--bs,32px)*.5);color:var(--warn);background:var(--warn-soft);flex:none;line-height:1}
 .bkph{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.3;margin-top:1px;white-space:nowrap}
-.bkbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
 .bklab{font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--muted);text-transform:none;margin:0 0 3px}
 .bkwrap{border-top:1px dashed var(--line-2);margin-top:11px;padding-top:10px;min-width:0;max-width:100%}
 .bkwrap.plain{border-top:none;margin-top:0;padding-top:0}
 .bknote{font-size:12.5px;color:var(--muted);line-height:1.7;margin:6px 0 0}
-.bkmini{display:inline-flex;align-items:center;gap:3px;vertical-align:-7px}
-.bkmini img{width:24px;height:24px}
 
-/* 積木對照表 */
+
 .chart{display:grid;gap:9px;grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
-.cell{display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:8px 10px}
-.cell img{width:38px;height:38px;flex:none}
-.cell .cn{font-family:var(--mono);font-size:12px;color:var(--muted)}
-.cell .ck{font-family:var(--display);font-size:14.5px;color:var(--ink);line-height:1.3}
-.cell .ce{font-size:12.5px;color:var(--muted)}
-.cell.miss{border-color:var(--warn);border-style:dashed}
 
 @media print{
-  nav.tabs,.chunk-acts,.ex-acts,.drill-ctrl,.toolbar,.bkbar,footer .couplet{display:none!important}
+  nav.tabs,.chunk-acts,.ex-acts,.drill-ctrl,.toolbar,footer .couplet{display:none!important}
   .bkrow{overflow:visible;flex-wrap:wrap}
   section.view{display:block!important}
   body{background:#fff}
@@ -767,8 +754,6 @@ nav.tabs{display:flex;align-items:center;gap:14px;overflow:visible;-webkit-mask-
 .catnote{border:0;border-radius:var(--radius);font-size:14.5px}
 .tip,.drill-tip,.q-feed,.drill-ex{border-left:0;border-radius:var(--radius)}
 .tip,.drill-tip{font-size:14px}
-.mix{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 22px;font-size:15px;color:var(--ink-2);line-height:1.7}
-.mix b{display:block;color:var(--sage)}
 .chunk{border-radius:12px;padding:17px 18px 16px}
 .chunk .num{font-size:13px}
 .chunk .num b{font-size:13.5px}
@@ -897,7 +882,6 @@ nav.tabs{display:flex;align-items:center;gap:14px;overflow:visible;-webkit-mask-
   <button class="tab" data-target="v-talk">情境應用</button>
   <button class="tab" data-target="v-quiz">產出測驗</button>
   <button class="tab" data-target="v-log">訓練日誌</button>
-  <button class="tab" data-target="v-bk">注音積木</button>
   <button class="tab" data-target="v-ck">Chunky 陪練</button>
   </div>
 </nav>
@@ -933,7 +917,8 @@ nav.tabs{display:flex;align-items:center;gap:14px;overflow:visible;-webkit-mask-
     <div class="score lg" id="legendScore" style="margin-bottom:14px"></div>
     <p>上面這組只有兩個重讀點：FAR 與 -CERNED。中間的 as、I'm 全部塌陷成一團模糊的音。<strong>台灣學習者最常見的錯誤，是把每個字都唸得一樣清楚</strong> ── 那在英語耳朵裡聽起來不是「標準」，而是「每個字都在強調」，反而更難懂。</p>
     <p>練的時候，先用手指在桌面敲出重讀點（這組敲兩下），讓節奏先進身體，再把字填進去。</p>
-    <p>節奏譜只管輕重。若要看清楚每一拍裡到底含哪些音，切到<strong>注音積木</strong>分頁 ── 那裡用 SoR專利注音積木把同一個語塊排成積木譜，積木依蕭博士「英文口說一點通」的查詢結果排列。</p>
+    <p>節奏譜只管輕重。想看清楚每一拍裡含哪些音，看卡片上的 <strong>SoR專利注音積木</strong>：一個音節一直欄，由上往下唸，點一下積木可以聽它的代表字。欄頂的數字是整句語調：<b>1</b> 高平，<b>4</b> 句尾下降，<b>2</b> 問句上揚，<b>•</b> 輕輕帶過。</p>
+    <p class="bknote">積木排列依蕭博士<a href="https://sor-tone.web.app/" target="_blank" rel="noopener">「英文口說一點通」</a>的查詢結果；積木圖取自蕭博士 SoR 專利雙語音標（2024 年 4 月經濟部智慧財產局發明專利）。</p>
   </div>
 
   <h2 class="sec" style="margin-top:34px">六階段操練流程</h2>
@@ -1038,41 +1023,6 @@ nav.tabs{display:flex;align-items:center;gap:14px;overflow:visible;-webkit-mask-
   <div class="card" style="margin-top:16px">
     <h3>盲測怎麼算過關</h3>
     <p>看到中文與節奏點後，<strong>三秒內</strong>整組一口氣說完，中間沒有停頓、沒有更正、沒有先在心裡排過一次英文語序。三個條件缺一，就退回常速影子再跑五次。</p>
-  </div>
-</section>
-
-<!-- ===== 注音積木 ===== -->
-<section class="view" id="v-bk">
-  <h2 class="sec">SoR專利注音積木</h2>
-  <p class="sec-note">每一個語塊都排成積木譜：一個音節一直欄，由上而下是頭子音、母音、尾子音，欄頂標語調。節奏譜告訴你哪裡重，積木譜告訴你那一拍裡到底含哪些音。</p>
-
-  <div class="cols2">
-    <div class="card">
-      <h3>積木從哪裡來</h3>
-      <p>本學習單的SoR專利注音積木全部取自蕭博士<a href="https://sor-tone.web.app/" target="_blank" rel="noopener">「英文口說一點通」</a>的查詢結果：每個字一組，同一音節的積木由上往下疊，組底附 KK 音標。想查其他句子，按頁首的「一點通 ↗」。</p>
-      <p>以 <em>As a matter of fact,</em> 為例：<b>as</b> 是 <span class="bkmini" id="egA"></span>，<b>matter</b> 的 t 是 <span class="bkmini" id="egC"></span>。點任何一塊積木可以聽它的代表字。</p>
-      <p class="bknote">積木圖取自蕭博士 SoR 專利雙語音標（2024 年 4 月經濟部智慧財產局發明專利）。</p>
-    </div>
-    <div class="card">
-      <h3>欄頂的數字怎麼讀</h3>
-      <p>一點通的欄頂標的是<b>整句的語調高低</b>：<b style="color:var(--stress)">1</b> 是高平的重要字，<b style="color:var(--stress)">4</b> 是直述句結尾下降，<b style="color:var(--stress)">2</b> 是是非問句結尾上揚，<b>•</b> 是輕輕帶過的字。</p>
-      <p class="bknote">對照節奏譜：● 大致對應 4、2、1，· 與 ○ 對應 •。</p>
-    </div>
-  </div>
-
-  <h2 class="sec" style="margin-top:30px">積木對照表</h2>
-  <p class="sec-note">本工具 100 個語塊與 101 句鼓勵語用到的積木，編號與圖樣以蕭博士「英文口說一點通」為準。<b>藍色</b>是子音，<b>粉色</b>是母音；點卡片聽代表字。</p>
-  <div class="bkbar" id="chartBar"></div>
-  <div class="chart" id="chartGrid"></div>
-  <div class="card" style="margin-top:16px">
-    <h3>合併積木：整塊當一個單位唸</h3>
-    <p>編號 67–73 與 79–85 是合併積木，把相黏的符號收成同一塊，看到就一口氣唸完，不拆開：</p>
-    <ul class="mix">
-      <li><b>母音＋r</b>ear（69）、air（70）、for（71）、car（72）</li>
-      <li><b>雙母音與鼻音</b>you 的 /ju/（67）、boy 的 /ɔɪ/（68）、thing 的 /ɪŋ/（73）</li>
-      <li><b>頭子音</b>dream 的 dr（79）、tree 的 tr（80）、rain 的 r（81）</li>
-      <li><b>尾子音</b>box 的 /ks/（82）、age（83）、teach（84）、fish（85）</li>
-    </ul>
   </div>
 </section>
 
@@ -2936,38 +2886,6 @@ var THEME_KEY = "chunks100_theme";
   });
 })();
 
-/* ============ 積木對照表 ============ */
-var CHART_KIND = [
-  ["all", "全部"], ["on", "頭子音"], ["co", "尾子音"], ["vo", "母音"], ["sp", "兩用與特殊"]
-];
-var chartSel = "all";
-(function buildChart(){
-  var bar = $("chartBar");
-  bar.innerHTML = CHART_KIND.map(function(k, i){
-    return '<button class="tiny-btn' + (i === 0 ? " on" : "") + '" data-ck="' + k[0] + '">' + k[1] + "</button>";
-  }).join("");
-  bar.addEventListener("click", function(e){
-    var b = e.target.closest("[data-ck]"); if(!b) return;
-    chartSel = b.getAttribute("data-ck");
-    Array.prototype.forEach.call(bar.children, function(x){ x.classList.toggle("on", x === b); });
-    drawChart();
-  });
-})();
-function drawChart(){
-  var nums = Object.keys(BINFO).map(Number).sort(function(a, b){ return a - b; });
-  var rows = nums.filter(function(n){
-    return chartSel === "all" || BINFO[n][2] === chartSel;
-  });
-  $("chartGrid").innerHTML = rows.map(function(n){
-    var i = BINFO[n];
-    var w = bkWord(n);
-    return '<div class="cell' + (BIMG[n] ? "" : " miss") + (w ? "" : " noword") + '" data-bk="' + n + '" tabindex="0" role="button" aria-label="積木 ' + n + " " + i[0] + (w ? "，念 " + w : "") + '">' + bkCell(n).replace(/ data-bk="\d+"/, "") +
-      '<div><div class="cn">' + n + '</div><div class="ck">' + i[0] + "　" + i[1] + "</div>" +
-      '<div class="ce">' + i[3] + "</div></div></div>";
-  }).join("");
-}
-
-
 /* ============ 通勤連續朗讀 ============
    依目前畫面上的清單順序（篩選、搜尋、打散都算數），一句接一句念：
    英文 × N 遍（每遍後可留跟讀空白）→ 中文 → 例句（語塊庫才有）→ 下一句。
@@ -3217,10 +3135,6 @@ renderCatNote();
 renderLib();
 refreshStats();
 nextDrill();
-drawChart();
-/* 「積木從哪裡來」段落裡的示範積木（一點通）：as ＝ 49＋39；matter 的 t ＝ 15 */
-$("egA").innerHTML = bkCell(49) + bkCell(39);
-$("egC").innerHTML = bkCell(15);
 
 /* ---- Chunky 進站 ---- */
 drawCkLib();
